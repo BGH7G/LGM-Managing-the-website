@@ -182,6 +182,7 @@
 </template>
 
 <script setup>
+import { askConfirm } from '@/utils/confirmation'
 import { ref, reactive, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { 
@@ -333,7 +334,7 @@ const saveData = async () => {
 };
 
 const confirmDeleteData = async (item) => {
-  if (!confirm('确定删除这条数据吗？')) return;
+  if (!await askConfirm('删除实验记录', experiment.value.name + ' · 记录 #' + item.id, '该条实验记录将被删除，无法恢复。')) return;
   try {
     await deleteDataRecord(experimentId, item.id);
     showSnackbar('数据删除成功');

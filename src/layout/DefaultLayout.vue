@@ -1,4 +1,5 @@
 <script setup>
+import ActionConfirmation from '@/components/ActionConfirmation.vue'
 import {ref, reactive, onMounted, watch, computed} from 'vue'
 import {useRouter} from 'vue-router'
 import {useUserStore} from '@/stores/auth'
@@ -106,6 +107,7 @@ const baseNav = [
     icon: 'mdi-web',
     children: [
       {title: '成员管理', path: '/member'},
+      {title: '数据库管理', path: '/databases', adminOnly: true},
       {title: '新闻管理', path: '/news'},
       {title: '成果管理', path: '/publish'},
     ]
@@ -122,7 +124,9 @@ const adminExtra = [
 ]
 
 const navItems = computed(() =>
-  userData.role === 'admin' ? [...baseNav, ...adminExtra] : baseNav
+  userData.role === 'admin' ? [...baseNav, ...adminExtra] : baseNav.map(item => ({
+    ...item, children: item.children?.filter(child => !child.adminOnly)
+  }))
 )
 
 const roleDisplay = computed(() => (userData.role === 'admin' ? '管理员' : '用户'))
@@ -348,6 +352,7 @@ const profileItems = [
         &copy; {{ currentYear }} 管理系统 - 版权所有
       </span>
     </v-footer>
+    <ActionConfirmation />
   </v-app>
 </template>
 

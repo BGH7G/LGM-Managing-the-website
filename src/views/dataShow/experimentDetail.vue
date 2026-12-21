@@ -281,6 +281,7 @@
 </template>
 
 <script setup>
+import { askConfirm } from '@/utils/confirmation'
 import { ref, reactive, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { 
@@ -463,7 +464,7 @@ const saveColumn = async () => {
 };
 
 const confirmDeleteColumn = async (col) => {
-  if (!confirm(`确定删除字段 "${col.displayName}" 吗？这将删除所有相关数据！`)) return;
+  if (!await askConfirm('删除实验字段', col.displayName, '该字段及其在所有记录中的数据都将被删除，无法恢复。')) return;
   try {
     await deleteColumnDefinition(experimentId, col.id);
     showSnackbar('字段删除成功');
@@ -513,7 +514,7 @@ const saveData = async () => {
 };
 
 const confirmDeleteData = async (item) => {
-  if (!confirm('确定删除这条数据吗？')) return;
+  if (!await askConfirm('删除实验记录', experiment.value.name + ' · 记录 #' + item.id, '该条实验记录将被删除，无法恢复。')) return;
   try {
     await deleteDataRecord(experimentId, item.id);
     showSnackbar('数据删除成功');
@@ -578,7 +579,7 @@ const openEditInfoDialog = () => {
 };
 
 const confirmDeleteExperiment = async () => {
-    if (!confirm('确定删除整个实验吗？此操作不可恢复！')) return;
+    if (!await askConfirm('删除实验', experiment.value.name, '整个实验及其关联数据将被永久删除，无法恢复。')) return;
     try {
         await deleteExperiment(experimentId);
         showSnackbar('实验删除成功');

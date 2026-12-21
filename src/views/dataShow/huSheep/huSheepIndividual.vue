@@ -953,6 +953,7 @@
 </template>
 
 <script>
+import { askConfirm } from '@/utils/confirmation'
 import { ref, reactive, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { getInfo, getOneInfo, addInfo, deleteInfo, deleteBatchInfo } from '@/api/data.api';
@@ -1294,7 +1295,7 @@ export default {
     // 批量删除
     const deleteSelectedSheep = async () => {
       if (selectedRows.value.length === 0) return;
-      if (!confirm(`确认删除选中的 ${selectedRows.value.length} 条数据?`)) return;
+      if (!await askConfirm('批量删除个体', '已选 ' + selectedRows.value.length + ' 条记录', '删除后将无法恢复这些个体记录。', '批量删除')) return;
       try {
         const ids = selectedRows.value.map(item => item.id);
         const res = await deleteBatchInfo(ids);

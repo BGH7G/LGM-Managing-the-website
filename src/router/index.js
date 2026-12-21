@@ -102,6 +102,12 @@ const router = createRouter({
                     meta: { requiresAuth: true }
                 },
                 {
+                    path: '/databases',
+                    name: 'databases',
+                    component: () => import('../views/webM/Databases.vue'),
+                    meta: { requiresAuth: true, role: ['admin'] }
+                },
+                {
                     path: '/news',
                     name: 'news',
                     component: () => import('../views/webM/news.vue'),
@@ -196,4 +202,3 @@ router.beforeEach(async (to) => {
 })
 
 export default router
-

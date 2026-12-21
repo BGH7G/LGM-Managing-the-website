@@ -568,6 +568,7 @@
 
 
 <script setup>
+import { askConfirm } from '@/utils/confirmation'
 // ===== 完整的 script setup 部分 =====
 import { ref, onMounted, watch } from 'vue'
 import {
@@ -900,7 +901,7 @@ function openImagePreview(imageUrl) {
 }
 
 async function handleDeleteCode(codeId) {
-  if (!confirm('确定要删除这个代码吗？')) return
+  if (!await askConfirm('删除代码', '代码 #' + codeId, '删除后将无法再查看这段代码。')) return
   
   try {
     await deleteCodeShare(codeId)
@@ -914,7 +915,7 @@ async function handleDeleteCode(codeId) {
 }
 
 async function handleDeleteImage(imageId) {
-  if (!confirm('确定要删除这张图片吗？')) return
+  if (!await askConfirm('删除图片', '图片 #' + imageId, '这张图片将从分享内容中移除。')) return
   
   try {
     await deletePreviewImage(imageId)
